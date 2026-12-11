@@ -60,6 +60,11 @@
 			"simple": { "limit": 600, "period": 60 },
 		},
 		{
+			"name": "DAV_WRITE_RATE_LIMIT",
+			"namespace_id": "1005",
+			"simple": { "limit": 120, "period": 60 },
+		},
+		{
 			"name": "AGENT_RATE_LIMIT",
 			"namespace_id": "1002",
 			"simple": { "limit": 120, "period": 60 },
@@ -81,13 +86,13 @@
 		{
 			"binding": "DB",
 			"database_name": "mailflare",
-			"migrations_dir": "drizzle/migrations","database_id": "b40eb62b-5686-4fbc-8ea5-2addaf62c35a",
+			"migrations_dir": "drizzle/migrations",
 		},
 	],
 	"r2_buckets": [
 		{
 			"binding": "BUCKET",
-			"bucket_name": "mailflare-raw","preview_bucket_name": "mailflare-raw",
+			"bucket_name": "mailflare-raw",
 		},
 	],
 	"queues": {

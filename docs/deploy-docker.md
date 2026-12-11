@@ -43,6 +43,7 @@ SMTP_URL=smtps://user:pass@smtp.example.com:465
 - Forward WebSocket upgrades for `/api/realtime`.
 - Set `TRUST_PROXY=1`, or all users share one login rate limit.
 - **Leave `TRUST_PROXY` unset if the container is exposed directly.**
+- Calendar and contacts sync (CalDAV and CardDAV) needs it too: app passwords are refused over plain HTTP. Let `PROPFIND`, `PROPPATCH`, `REPORT` and `OPTIONS` through. See [Calendar and contacts sync](caldav-carddav.md).
 
 ## Prebuilt image (no build)
 
@@ -65,6 +66,10 @@ docker build --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY=<key> .
 ```
 
 With Compose, set the same build arg under `build:` in `docker-compose.yml`.
+
+### Plugins from their own repositories
+
+If `mailflare.config.json` lists a plugin that Mailflare does not ship, `docker build` downloads it (tag `v<version>` of its repository) and installs it in the image. The prebuilt image has only the plugins Mailflare ships. See [Releasing a plugin](releasing-a-plugin.md#docker). To build without reaching GitHub, pass `--build-arg MAILFLARE_PLUGIN_REPOSITORY_BASE=<mirror>`.
 
 ## Receiving mail
 
